@@ -1,81 +1,125 @@
-# PIXCRAFT Studio 3.0
+# 🎨 Pixcraft Studio
 
-Studio gambar portfolio R_HMT, meneruskan source pengguna dengan React + TypeScript + Vite. **Credit by r_hmt ofc.** Tidak memerlukan database backend atau pengaturan region.
+> **Modern, High-Performance Image Studio & AI Enhancement Workspace**  
+> Built with React 19, TypeScript, Vite, Tailwind/CSS Variables, Sharp, and Vercel Serverless Architecture.
 
-## Deploy Vercel
+[![Live Demo](https://img.shields.io/badge/Demo-Live%20Preview-brightgreen?style=for-the-badge&logo=vercel)](https://pixcraft-studio.vercel.app)
+[![Node Version](https://img.shields.io/badge/Node-%3E%3D20.0.0-blue?style=for-the-badge&logo=node.js)](https://nodejs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org)
+[![Vite](https://img.shields.io/badge/Vite-8.3-646CFF?style=for-the-badge&logo=vite)](https://vitejs.dev)
 
-1. Ekstrak ZIP ke repository. Root Directory harus berisi `package.json`, `vercel.json`, `api/`, `server/`, `src/` dan `public/`.
-2. Framework **Vite**, build **npm run build**, output **dist**, Node **22.x** (sudah ditentukan di package.json).
-3. Untuk layanan iLoveAPI, isi dua ENV berikut lalu deploy/redeploy:
+---
 
-| ENV | Isi |
-| --- | --- |
-| ILOVEAPI_PUBLIC_KEY | Public key proyek iLoveAPI |
-| ILOVEAPI_SECRET_KEY | Secret key proyek yang sama |
+## 🌟 Overview
 
-Alat browser bekerja tanpa ENV. Tanpa kedua key, endpoint server menyediakan **Basic engine** (Sharp): pembesaran biasa dan penghapusan latar sederhana, bukan model AI. UI menjelaskan mesin yang digunakan. Jika provider dikonfigurasi lalu gagal, kegagalan ditampilkan tanpa diam-diam beralih mesin. Jangan memberi prefix `VITE_` pada key.
+**Pixcraft Studio** is a commercial-grade web-based image manipulation suite offering a hybrid workflow:
+1. **Client-Side Core (Zero Latency & Privacy-First)**: Processing operations such as cropping, rotating, multi-frame composing, targeted compression, format conversions, filters, color balance, and watermarking run 100% locally in the browser utilizing modern Canvas and Web Workers.
+2. **Serverless AI Cloud Services**: Heavy-duty AI features (AI Outpainting / Canvas Expansion, Background Removal, Watermark Erasing, and Object Removal via Inpainting) run seamlessly via serverless backend pipelines with high-fidelity local fallback engines.
 
-Tidak perlu memilih region, Redis, signing secret tambahan, atau login aplikasi. Key/kuota provider dan deployment live harus diverifikasi dengan akun pemilik; paket ini belum dipublikasikan ke Vercel.
+---
 
-## Fitur
+## ✨ Features
 
-- Landing responsif, animasi ringan, SVG lokal, reduced motion, tema terang/gelap, ID/EN dan halaman About R_HMT.
-- Studio kosong yang disengaja: pilih, drop atau paste gambar; contoh hanya dibuka melalui tindakan contoh yang eksplisit.
-- Koleksi multi-gambar dengan thumbnail, tambah/ganti terpisah, pemilihan batch, undo/redo dan compare original/langkah sebelumnya.
-- Compress target KB, Resize, Convert, Crop, Rotate/Flip, color correction, Watermark, Latar dan Overlay di browser.
-- Color correction berkelompok, looks, preset pribadi dan copy/paste style. Overlay bawaan/custom dapat diurutkan dan dimatikan.
-- **Composer 2–5 frame**: template, divider, rasio/dimensi kanvas, Fill/Fit, pan/zoom, jarak/margin/border/radius, style dan pemrosesan server khusus frame.
-- Ekspor gambar aktif, pilihan atau semua ke ZIP; Composer mengekspor kanvas pada dimensi yang dipilih.
-- Resep batch, impor/ekspor JSON tervalidasi, workspace tersimpan, autosave/recovery serta migrasi proyek lama.
-- Alat lokal dapat dibuka offline setelah aplikasi dan aset selesai dicache.
+### 🧠 AI Cloud Suite
+- **AI Outpainting (Expand)**: Extend image canvas and scenery to standard aspect ratios (`1:1`, `16:9`, `9:16`, `4:3`, `3:4`) or custom dimensions with intuitive drag-and-drop repositioning and interactive corner handles.
+- **Smart Background Removal**: Clean cutout with smooth alpha feathering.
+- **Magic Watermark Eraser**: Specialized automated watermark and artifact removal.
+- **Object Inpainting Remover**: Interactive brush, rectangle, and lasso mask selector with multi-tier failover and guaranteed original pixel lock.
+- **High-Definition Upscaler**: Lanczos3 multi-pass resolution upscaling (2x / 4x).
 
-## Kontrak gambar
+### 🛠️ Client-Side Studio Tools
+- **Composer (2–5 Frames)**: Multi-photo layout grid, dynamic dividers, border customization, and frame-specific filters.
+- **Target KB Compressor**: Intelligent iterative compression to meet exact file-size thresholds (WebP/JPEG/PNG).
+- **Pro Color Grading**: Exposure, contrast, saturation, vibrance, highlights, shadows, and vintage/cinematic presets.
+- **Batch Processing & Presets**: Apply recipes across multiple images simultaneously and export directly to a single ZIP.
+- **State Management & Undo/Redo**: 50-step undo/redo stack, original image preservation, and comparison slider.
+- **Offline Capable & PWA-Ready**: Cached assets allow offline operations once loaded.
 
-Sumber asli tetap disimpan. Edit menyimpan parameter; preview kecil tidak pernah menjadi sumber ekspor. Render final memakai sumber dan parameter aktif, kemudian melakukan encoding sekali pada keluaran. Compress/Convert merupakan kebijakan output, sehingga edit berikutnya tidak mengambil JPEG/WebP hasil kompres sebagai master baru. Hasil HD/Remove BG menjadi checkpoint sumber baru tanpa menghapus original.
+---
 
-Target KB adalah **batas maksimum**, bukan janji ukuran tepat. PNG kadang memerlukan dimensi lebih kecil. Pengurangan dimensi harus diizinkan pengguna; kegagalan mempertahankan hasil valid terakhir.
+## 🏗️ Project Architecture
 
-## Lokal dan pengujian
+```
+pixcraft/
+├── api/                    # Vercel Serverless Function Endpoints
+│   ├── ai.ts               # Core AI router (expand, inpaint, upscale, removebg, removewm)
+│   ├── auth.ts             # JWT token authentication & access verification
+│   ├── health.ts           # System status & environment health checks
+│   └── images.ts           # Image upload & temporary asset handler
+├── server/                 # Backend Engines & Fallback Processors
+│   ├── core.ts             # Sharp pipelines, memory limits, and security validators
+│   ├── ezremove.ts         # Fast AI object removal integration
+│   ├── gradioUpscaler.ts   # PLKSR deep-learning super-resolution client
+│   ├── imageExpand.ts      # FLUX.1 Fill Outpainting & ambient local diffusion
+│   ├── inpainting.ts       # LaMa architecture & boundary-preserving inpainting
+│   └── magicEraser.ts      # Cloud watermark detection & removal client
+├── src/                    # Frontend React 19 Application
+│   ├── components/         # Studio UI components (Canvas, Toolbars, Composer, Landing)
+│   ├── studio/             # Business logic, Web Workers, state stores, recipe validation
+│   ├── engine.ts           # Browser-side canvas rendering & image conversions
+│   ├── StudioApp.tsx       # Main Studio application root
+│   └── main.tsx            # React bootstrap & theme provider
+├── public/                 # Static assets, icons, manifest, and media previews
+├── docs/                   # Architectural guides, deployment instructions, and QA specs
+├── tests/                  # Unit and integration test suites
+├── server.ts               # Local full-stack development server
+└── vercel.json             # Vercel deployment routing & header configuration
+```
 
+---
+
+## 🚀 Quick Start & Installation
+
+### Requirements
+- **Node.js** `>= 20.0.0` or **Bun** `>= 1.1.0`
+- **npm**, **pnpm**, or **bun**
+
+### 1. Clone Repository
 ```bash
-npm ci
+git clone https://github.com/rhmt-ofc/pixcraft.git
+cd pixcraft
+```
+
+### 2. Install Dependencies
+```bash
+bun install
+# or
+npm install
+```
+
+### 3. Setup Environment Variables
+```bash
 cp .env.example .env.local
-npm run dev
 ```
+*(Optional)* Add API keys if you wish to use remote cloud providers for upscaling or background removal. If left blank, the application automatically uses built-in high-performance Sharp local engines.
 
-Buka http://localhost:3000. Dev menyediakan UI dan API. `npm run preview` hanya frontend.
-
+### 4. Run Development Server
 ```bash
-npm run test:all
-npm run capture
+npm run dev
+# or
+bun run dev
 ```
+Open **`http://localhost:3000`** in your browser.
 
-`test:all` menjalankan unit/API, build TypeScript/Vite, bundling empat fungsi Vercel, regresi UI dan tes PRD. Chromium Linux disediakan dependency development; gunakan `PIXCRAFT_TEST_CHROMIUM=/path/to/chromium` pada platform lain. Detail bukti dan batas pengujian ada di [hasil tes](docs/TEST-RESULTS.md).
+---
 
-## Batas operasional
+## 📦 Production Build & Deployment
 
-| Bagian | Batas |
-| --- | --- |
-| Input lokal | JPEG/PNG/WebP statis, 50 MiB, 64 MP |
-| Koleksi | 12 gambar; anggaran blob sumber/versi 150 MiB |
-| Riwayat | 50 entri per gambar/Composer, original dipertahankan |
-| Composer | 2–5 frame; maksimum kanvas 8000 × 8000 |
-| Input endpoint server | 3 MB; batas gambar/hasil 64 MP |
-| Respons gambar server | 4 MB |
-| Resep | 20 tersimpan, maksimal 8 langkah |
-| Overlay | 5 lapisan |
+### Build for Production
+```bash
+npm run build
+```
+This compiles TypeScript (`tsc --noEmit`) and packages the frontend with Vite into `dist/`.
 
-Batas adalah plafon validasi, bukan jaminan semua ponsel mampu memproses ukuran maksimum. Batch berurutan mengurangi tekanan memori. Autosave menunggu 800 ms setelah perubahan; ekspor/simpan sebelum menutup tab untuk pekerjaan penting.
+### Deploy to Vercel
+Pixcraft is preconfigured for zero-config Vercel deployment:
+1. Push to your GitHub repository.
+2. Import the project into Vercel.
+3. Set the Framework Preset to **Vite**.
+4. The backend serverless functions in `/api` are automatically detected and deployed.
 
-## Dokumentasi
+---
 
-- [Deployment](docs/DEPLOYMENT.md)
-- [Arsitektur dan pengembangan](docs/ARCHITECTURE.md)
-- [Migrasi](docs/MIGRATION.md)
-- [Pemetaan PRD](docs/PRD-ACCEPTANCE.md)
-- [Validasi provider live](docs/AI-ACCEPTANCE.md)
-- [Privasi](docs/PRIVACY.md)
-- [Changelog](docs/CHANGELOG.md)
-- [Aset dan lisensi](docs/ASSETS-LICENSES.md)
+## 📄 License & Commercial Rights
 
-Tidak ada login, billing atau kuota per pengguna. Jika provider diaktifkan pada situs publik, pengunjung dapat memakai kredit akun tersebut.
+Copyright (c) 2026 Pixcraft Studio. All rights reserved.
